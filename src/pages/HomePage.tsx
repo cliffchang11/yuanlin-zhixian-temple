@@ -67,7 +67,7 @@ export function HomePage() {
                 alt="員林至賢宮外觀廟貌"
                 motif="temple"
                 tone="dark"
-                height={300}
+                height={320}
               />
             </div>
           </div>
