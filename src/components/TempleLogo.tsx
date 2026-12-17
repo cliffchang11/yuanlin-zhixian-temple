@@ -64,3 +64,4 @@ export function TempleLogo({ size = 42 }: TempleLogoProps) {
     </svg>
   );
 }
+
