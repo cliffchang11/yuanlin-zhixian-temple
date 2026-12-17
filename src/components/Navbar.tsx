@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { NAV_ITEMS, TEMPLE_INFO } from '../data/templeInfo';
+import { TempleLogo } from './TempleLogo';
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -10,9 +11,7 @@ export function Navbar() {
     <header className="navbar">
       <div className="container navbar-inner">
         <Link to="/" className="navbar-brand" onClick={() => setMenuOpen(false)}>
-          <span className="brand-seal" aria-hidden="true">
-            賢
-          </span>
+          <TempleLogo size={42} />
           <div>
             <span className="brand-title">{TEMPLE_INFO.name}</span>
             <span className="brand-subtitle">{TEMPLE_INFO.subtitle}</span>

@@ -25,6 +25,7 @@ describe('員林至賢宮網站實質行為模擬測試', () => {
     const user = userEvent.setup();
     renderAt('/');
 
+    expect(screen.getByRole('img', { name: '員林至賢宮至賢古印標誌' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 1, name: TEMPLE_INFO.name })).toBeInTheDocument();
     expect(screen.getByText('北極玄天鎮守・瑤池慈光普照')).toBeInTheDocument();
     expect(screen.getByRole('img', { name: '員林至賢宮外觀廟貌' })).toHaveAttribute(
@@ -170,6 +171,7 @@ describe('員林至賢宮網站實質行為模擬測試', () => {
 
     expect(screen.getByRole('heading', { level: 1, name: '找不到您造訪的頁面' })).toBeInTheDocument();
     await user.click(screen.getByRole('link', { name: /回到首頁/ }));
+    expect(screen.getByRole('img', { name: '員林至賢宮至賢古印標誌' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 1, name: TEMPLE_INFO.name })).toBeInTheDocument();
   });
 });
