@@ -23,7 +23,7 @@ export const TEMPLE_INFO = {
   openingNote: '實際參拜或遇特殊節慶、法會期間，建議出發前先行來電確認。',
   facebookGroupUrl: 'https://www.facebook.com/groups/100241800149620/?locale=zh_TW',
   googleMapsUrl:
-    'https://www.google.com/maps/search/?api=1&query=%E5%BD%B0%E5%8C%96%E7%B8%A3%E5%93%A1%E6%9E%97%E5%B8%82%E4%B8%AD%E5%A4%AE%E9%87%8C%E4%B8%AD%E5%A4%AE%E8%B7%AF115%E5%B7%B7189%E8%99%9F',
+    'https://www.google.com/maps/place/%E5%93%A1%E6%9E%97%E8%87%B3%E8%B3%A2%E5%AE%AE/@23.9328031,120.5750075,1409m/data=!3m1!1e3!4m15!1m8!3m7!1s0x346936808eaf1471:0x9c8439489a961d2!2zNTEw5b2w5YyW57ij5ZOh5p6X5biC5Lit5aSu6YeM5Lit5aSu6LevMTE15be3MTg56Jmf!3b1!8m2!3d23.9328031!4d120.5750075!16s%2Fg%2F11hkjddr8q!3m5!1s0x346936700d851ea5:0x106fdff81be93cc3!8m2!3d23.932803!4d120.5750076!16s%2Fg%2F1pzvxjlf_?entry=ttu&g_ep=EgoyMDI2MTIxNC4wIKXMDSoASAFQAw%3D%3D',
   festivals: [
     {
       lunarDate: '農曆三月初三',
