@@ -84,12 +84,17 @@ export const NEWS_ARTICLES: NewsArticle[] = [
   },
 ];
 
+export function getSortedNews(articles: NewsArticle[] = NEWS_ARTICLES): NewsArticle[] {
+  return [...articles].sort((a, b) => b.date.localeCompare(a.date));
+}
+
 export function getNewsBySlug(slug: string): NewsArticle | undefined {
   return NEWS_ARTICLES.find((item) => item.slug === slug);
 }
 
 export function filterNewsByCategory(category: NewsCategory): NewsArticle[] {
-  if (category === '全部') return NEWS_ARTICLES;
-  return NEWS_ARTICLES.filter((item) => item.category === category);
+  const sorted = getSortedNews();
+  if (category === '全部') return sorted;
+  return sorted.filter((item) => item.category === category);
 }
 

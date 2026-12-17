@@ -2,10 +2,10 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar, Clock, ExternalLink, MapPin, Phone } from 'lucide-react';
 import { TempleVisual } from '../components/TempleVisual';
 import { TEMPLE_INFO } from '../data/templeInfo';
-import { NEWS_ARTICLES } from '../data/news';
+import { getSortedNews } from '../data/news';
 
 export function HomePage() {
-  const featuredNews = NEWS_ARTICLES.slice(0, 3);
+  const featuredNews = getSortedNews().slice(0, 3);
 
   return (
     <>
@@ -63,7 +63,8 @@ export function HomePage() {
               }}
             >
               <TempleVisual
-                alt="員林至賢宮廟貌意象"
+                imageSrc="/images/temple-hero.jpg"
+                alt="員林至賢宮外觀廟貌"
                 motif="temple"
                 tone="dark"
                 height={300}

@@ -6,7 +6,7 @@ import { AppRoutes } from '../App';
 import { TempleVisual } from '../components/TempleVisual';
 import { TEMPLE_INFO } from '../data/templeInfo';
 import { HISTORY_MILESTONES } from '../data/history';
-import { NEWS_ARTICLES } from '../data/news';
+import { getSortedNews } from '../data/news';
 
 function renderAt(initialRoute = '/') {
   return render(
@@ -27,6 +27,10 @@ describe('員林至賢宮網站實質行為模擬測試', () => {
 
     expect(screen.getByRole('heading', { level: 1, name: TEMPLE_INFO.name })).toBeInTheDocument();
     expect(screen.getByText('北極玄天鎮守・瑤池慈光普照')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: '員林至賢宮外觀廟貌' })).toHaveAttribute(
+      'src',
+      '/images/temple-hero.jpg'
+    );
 
     const nav = screen.getByRole('navigation', { name: '主導覽列' });
 
@@ -97,30 +101,36 @@ describe('員林至賢宮網站實質行為模擬測試', () => {
     ).toBeInTheDocument();
   });
 
-  it('最新消息頁支援分類篩選，並可點擊進入文章內頁與處理無效文章網址', async () => {
+  it('最新消息頁依日期由新到舊排序、支援分類篩選，並可點擊進入文章內頁與處理無效文章網址', async () => {
     const user = userEvent.setup();
+    const sortedNews = getSortedNews();
     renderAt('/news');
 
-    // 初始為全部
-    expect(screen.getAllByRole('article')).toHaveLength(NEWS_ARTICLES.length);
+    // 初始為全部，且依日期由新到舊排列
+    const renderedArticles = screen.getAllByRole('article');
+    expect(renderedArticles).toHaveLength(sortedNews.length);
+    renderedArticles.forEach((articleEl, idx) => {
+      expect(within(articleEl).getByText(sortedNews[idx].title)).toBeInTheDocument();
+      expect(within(articleEl).getByText(sortedNews[idx].date)).toBeInTheDocument();
+    });
 
     // 點擊「地方公益」
     await user.click(screen.getByRole('button', { name: '地方公益' }));
-    const charityArticles = NEWS_ARTICLES.filter((a) => a.category === '地方公益');
+    const charityArticles = sortedNews.filter((a) => a.category === '地方公益');
     expect(screen.getAllByRole('article')).toHaveLength(charityArticles.length);
     expect(screen.getByText(charityArticles[0].title)).toBeInTheDocument();
 
     // 點回「全部」
     await user.click(screen.getByRole('button', { name: '全部' }));
-    expect(screen.getAllByRole('article')).toHaveLength(NEWS_ARTICLES.length);
+    expect(screen.getAllByRole('article')).toHaveLength(sortedNews.length);
 
-    // 點擊第一篇文章的「閱讀全文」進入內頁
+    // 點擊第一篇文章（最新日期）的「閱讀全文」進入內頁
     const readLinks = screen.getAllByRole('link', { name: /閱讀全文/ });
     await user.click(readLinks[0]);
     expect(
-      screen.getByRole('heading', { level: 1, name: NEWS_ARTICLES[0].title })
+      screen.getByRole('heading', { level: 1, name: sortedNews[0].title })
     ).toBeInTheDocument();
-    expect(screen.getByText(NEWS_ARTICLES[0].content[0])).toBeInTheDocument();
+    expect(screen.getByText(sortedNews[0].content[0])).toBeInTheDocument();
 
     // 測試不存在的 slug
     renderAt('/news/not-existing-article');
