@@ -154,7 +154,7 @@ function MotifIllustration({ motif, tone }: { motif: VisualMotif; tone: 'dark' |
         fill={textColor}
         fontSize="12"
         letterSpacing="3"
-        fontFamily="Noto Serif TC, serif"
+        fontFamily="LXGW WenKai TC, BiauKai, Noto Serif TC, serif"
       >
         {MOTIF_LABEL[motif]}
       </text>
