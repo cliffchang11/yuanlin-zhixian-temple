@@ -88,9 +88,11 @@ export function VisitPage() {
               className="card"
               style={{
                 padding: 32,
-                backgroundColor: 'var(--ink-xuan)',
-                color: '#F6F3EC',
-                borderColor: 'var(--gold-bronze)',
+                background: 'linear-gradient(145deg, #4A2511 0%, #35190B 100%)',
+                color: '#FFF9EE',
+                borderColor: '#C6923A',
+                boxShadow:
+                  'inset 0 0 0 5px #4A2511, inset 0 0 0 6px rgba(232, 196, 118, 0.35), 0 8px 24px rgba(74, 37, 17, 0.16)',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',

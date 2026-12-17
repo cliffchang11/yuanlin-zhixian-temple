@@ -1,29 +1,34 @@
 :root {
-  /* 玄武星宿・當代東方美學色票 */
-  --bg-paper: #f6f3ec;
-  --bg-paper-alt: #ede8dc;
-  --bg-card: #fbf9f4;
-  --ink-xuan: #0e1726;
-  --ink-navy: #18263d;
-  --ink-text: #1f242d;
-  --ink-muted: #5a6270;
-  --gold-bronze: #b88b4a;
-  --gold-bright: #d9b36c;
-  --gold-soft: rgba(184, 139, 74, 0.16);
-  --mu-warm-bg: #faf2df;
-  --mu-warm-glow: radial-gradient(circle at 80% 20%, rgba(217, 179, 108, 0.24), transparent 60%);
-  --mu-warm-border: #dec082;
-  --vermilion-seal: #9e3328;
-  --border-subtle: rgba(14, 23, 38, 0.12);
-  --shadow-soft: 0 12px 32px rgba(14, 23, 38, 0.06);
-  --shadow-card: 0 6px 20px rgba(14, 23, 38, 0.05);
+  /* 檀木朱瓦・古色古香廟宇美學色票 */
+  --bg-paper: #f9f4e8;
+  --bg-paper-alt: #f1e7d3;
+  --bg-card: #fffdf8;
+  --ink-xuan: #4a2511; /* 深檀木棕（主色基調） */
+  --ink-navy: #6b1d16; /* 宮牆暗朱紅 */
+  --temple-red: #8b231a; /* 瓦當朱紅 */
+  --temple-red-deep: #691812;
+  --ink-text: #2e2118; /* 溫潤墨棕內文 */
+  --ink-muted: #6b5849; /* 古樸褐灰 */
+  --gold-bronze: #b88232; /* 鎏金古銅 */
+  --gold-bright: #e8c476; /* 亮金邊飾 */
+  --gold-soft: rgba(184, 130, 50, 0.18);
+  --mu-warm-bg: #fdf4dc;
+  --mu-warm-glow: radial-gradient(circle at 80% 20%, rgba(232, 196, 118, 0.35), transparent 60%);
+  --mu-warm-border: #d9ae5f;
+  --vermilion-seal: #a1271e; /* 印章朱砂紅 */
+  --border-subtle: rgba(139, 35, 26, 0.18);
+  --shadow-soft: 0 12px 32px rgba(74, 37, 17, 0.09);
+  --shadow-card:
+    inset 0 0 0 4px #fffdf8,
+    inset 0 0 0 5px rgba(184, 130, 50, 0.28),
+    0 6px 20px rgba(74, 37, 17, 0.07);
 
   --font-serif: 'Noto Serif TC', 'PMingLiU', serif;
   --font-sans: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
 
   --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
   --container-max: 1120px;
 }
 
@@ -40,6 +45,11 @@ html {
 body {
   margin: 0;
   background-color: var(--bg-paper);
+  background-image:
+    radial-gradient(rgba(184, 130, 50, 0.08) 1px, transparent 1px),
+    radial-gradient(rgba(139, 35, 26, 0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
+  background-position: 0 0, 18px 18px;
   color: var(--ink-text);
   font-family: var(--font-sans);
   line-height: 1.75;
@@ -54,7 +64,7 @@ h4 {
   color: var(--ink-xuan);
   margin-top: 0;
   line-height: 1.35;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
 }
 
 a {
@@ -87,16 +97,16 @@ img {
   align-items: center;
   gap: 8px;
   font-size: 0.85rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.16em;
-  color: var(--gold-bronze);
+  color: var(--temple-red);
   margin-bottom: 8px;
 }
 
 .section-eyebrow::before {
   content: '';
   width: 24px;
-  height: 1px;
+  height: 1.5px;
   background-color: var(--gold-bronze);
 }
 
@@ -116,10 +126,11 @@ img {
   display: inline-block;
   border: 1.5px solid var(--vermilion-seal);
   color: var(--vermilion-seal);
+  background-color: rgba(161, 39, 30, 0.05);
   font-family: var(--font-serif);
   font-weight: 700;
   font-size: 0.78rem;
-  padding: 2px 8px;
+  padding: 2px 9px;
   border-radius: 3px;
   letter-spacing: 0.12em;
 }
@@ -141,72 +152,73 @@ img {
 }
 
 .btn-primary {
-  background-color: var(--ink-xuan);
-  color: #f6f3ec;
+  background: linear-gradient(135deg, var(--temple-red) 0%, var(--temple-red-deep) 100%);
+  color: #fff9ee;
   border-color: var(--gold-bronze);
 }
 
 .btn-primary:hover {
-  background-color: var(--ink-navy);
+  background: linear-gradient(135deg, #9d291f 0%, var(--temple-red) 100%);
   transform: translateY(-1px);
 }
 
 .btn-gold {
-  background-color: var(--gold-bronze);
+  background: linear-gradient(135deg, #c9943e 0%, #a57223 100%);
   color: #ffffff;
+  border-color: #e8c476;
 }
 
 .btn-gold:hover {
-  background-color: #a1773b;
+  background: linear-gradient(135deg, #d6a24c 0%, #b57e2a 100%);
   transform: translateY(-1px);
 }
 
 .btn-outline {
   background-color: transparent;
-  color: var(--ink-xuan);
-  border-color: var(--ink-xuan);
+  color: var(--temple-red);
+  border-color: var(--temple-red);
 }
 
 .btn-outline:hover {
-  background-color: var(--ink-xuan);
-  color: var(--bg-paper);
+  background-color: var(--temple-red);
+  color: #fff9ee;
 }
 
 .btn-outline-light {
-  background-color: transparent;
-  color: #f6f3ec;
-  border-color: rgba(217, 179, 108, 0.7);
+  background-color: rgba(255, 249, 238, 0.08);
+  color: #fff9ee;
+  border-color: rgba(232, 196, 118, 0.8);
 }
 
 .btn-outline-light:hover {
-  background-color: rgba(217, 179, 108, 0.16);
+  background-color: rgba(232, 196, 118, 0.22);
 }
 
-/* 卡片 */
+/* 卡片：中式雙線內框質感 */
 .card {
   background-color: var(--bg-card);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid rgba(184, 130, 50, 0.42);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
   overflow: hidden;
 }
 
-/* 導覽列 */
+/* 導覽列：檀木與宮牆朱紅漸層 */
 .navbar {
   position: sticky;
   top: 0;
   z-index: 50;
-  background-color: rgba(14, 23, 38, 0.96);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid rgba(217, 179, 108, 0.25);
-  color: #f6f3ec;
+  background: linear-gradient(90deg, #4a2511 0%, #6b1d16 50%, #4a2511 100%);
+  border-bottom: 2px solid var(--gold-bronze);
+  color: #fff9ee;
+  box-shadow: 0 4px 16px rgba(74, 37, 17, 0.2);
 }
 
 .navbar-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 70px;
+  height: 72px;
 }
 
 .navbar-brand {
@@ -216,29 +228,30 @@ img {
 }
 
 .brand-seal {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   border: 1.5px solid var(--gold-bright);
+  background-color: rgba(139, 35, 26, 0.75);
   border-radius: 6px;
   display: grid;
   place-items: center;
   font-family: var(--font-serif);
   font-weight: 700;
   color: var(--gold-bright);
-  font-size: 1rem;
+  font-size: 1.05rem;
 }
 
 .brand-title {
   font-family: var(--font-serif);
-  font-size: 1.2rem;
+  font-size: 1.24rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  color: #f6f3ec;
+  letter-spacing: 0.12em;
+  color: #fff9ee;
 }
 
 .brand-subtitle {
   display: block;
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   color: var(--gold-bright);
   letter-spacing: 0.12em;
 }
@@ -256,36 +269,37 @@ img {
   padding: 8px 14px;
   border-radius: var(--radius-sm);
   font-size: 0.94rem;
-  color: rgba(246, 243, 236, 0.85);
+  color: rgba(255, 249, 238, 0.88);
   transition: all 0.2s ease;
 }
 
 .nav-link:hover {
   color: var(--gold-bright);
-  background-color: rgba(255, 255, 255, 0.06);
+  background-color: rgba(255, 249, 238, 0.1);
 }
 
 .nav-link.active {
   color: var(--gold-bright);
-  background-color: rgba(217, 179, 108, 0.14);
+  background-color: rgba(232, 196, 118, 0.18);
+  border: 1px solid rgba(232, 196, 118, 0.38);
   font-weight: 500;
 }
 
 .nav-toggle {
   display: none;
   background: transparent;
-  border: 1px solid rgba(217, 179, 108, 0.4);
-  color: #f6f3ec;
+  border: 1px solid rgba(232, 196, 118, 0.5);
+  color: #fff9ee;
   border-radius: var(--radius-sm);
   padding: 6px 8px;
   cursor: pointer;
 }
 
-/* 頁尾 */
+/* 頁尾：深檀木棕搭配鎏金邊線 */
 .footer {
-  background-color: var(--ink-xuan);
-  color: rgba(246, 243, 236, 0.85);
-  border-top: 2px solid var(--gold-bronze);
+  background: linear-gradient(180deg, #4a2511 0%, #36190a 100%);
+  color: rgba(255, 249, 238, 0.88);
+  border-top: 3px solid var(--gold-bronze);
   padding: 48px 0 28px;
 }
 
@@ -315,14 +329,14 @@ img {
 }
 
 .footer-bottom {
-  border-top: 1px solid rgba(217, 179, 108, 0.2);
+  border-top: 1px solid rgba(232, 196, 118, 0.25);
   padding-top: 20px;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 12px;
   font-size: 0.85rem;
-  color: rgba(246, 243, 236, 0.6);
+  color: rgba(255, 249, 238, 0.68);
 }
 
 /* 共用網格工具 */
@@ -338,24 +352,27 @@ img {
   gap: 24px;
 }
 
-/* 頁面標頭橫幅 */
+/* 頁面標頭橫幅：溫暖宮牆朱紅＋檀木金輝 */
 .page-hero {
-  background: linear-gradient(135deg, var(--ink-xuan) 0%, var(--ink-navy) 100%);
-  color: #f6f3ec;
+  background:
+    radial-gradient(circle at 75% 30%, rgba(232, 196, 118, 0.22), transparent 55%),
+    linear-gradient(135deg, #832219 0%, #5c2514 55%, #441c0f 100%);
+  color: #fff9ee;
   padding: 56px 0 48px;
-  border-bottom: 2px solid var(--gold-bronze);
+  border-bottom: 3px solid var(--gold-bronze);
   position: relative;
   overflow: hidden;
 }
 
 .page-hero h1 {
-  color: #f6f3ec;
+  color: #fff9ee;
   font-size: clamp(1.9rem, 3.5vw, 2.6rem);
   margin-bottom: 12px;
+  text-shadow: 0 2px 10px rgba(40, 12, 6, 0.35);
 }
 
 .page-hero p {
-  color: rgba(246, 243, 236, 0.82);
+  color: rgba(255, 249, 238, 0.9);
   max-width: 640px;
   margin: 0;
 }
@@ -364,7 +381,11 @@ img {
 .tianmu-hall {
   background-color: var(--mu-warm-bg);
   background-image: var(--mu-warm-glow);
-  border: 1px solid var(--mu-warm-border);
+  border: 1.5px solid var(--mu-warm-border);
+  box-shadow:
+    inset 0 0 0 5px #fdf4dc,
+    inset 0 0 0 6px rgba(184, 130, 50, 0.3),
+    var(--shadow-soft);
   border-radius: var(--radius-lg);
   padding: 36px;
 }
@@ -389,14 +410,14 @@ img {
   .nav-links {
     display: none;
     position: absolute;
-    top: 70px;
+    top: 72px;
     left: 0;
     right: 0;
-    background-color: var(--ink-xuan);
+    background-color: #4a2511;
     flex-direction: column;
     align-items: stretch;
     padding: 16px 20px 24px;
-    border-bottom: 1px solid rgba(217, 179, 108, 0.25);
+    border-bottom: 2px solid var(--gold-bronze);
   }
 
   .nav-links.open {
@@ -413,4 +434,3 @@ img {
     padding: 24px;
   }
 }
-

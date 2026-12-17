@@ -88,9 +88,11 @@ export function HomePage() {
             <article
               className="card"
               style={{
-                backgroundColor: 'var(--ink-xuan)',
-                color: '#F6F3EC',
-                borderColor: 'var(--gold-bronze)',
+                background: 'linear-gradient(145deg, #4A2511 0%, #35190B 100%)',
+                color: '#FFF9EE',
+                borderColor: '#C6923A',
+                boxShadow:
+                  'inset 0 0 0 5px #4A2511, inset 0 0 0 6px rgba(232, 196, 118, 0.35), 0 8px 24px rgba(74, 37, 17, 0.16)',
                 padding: 32,
                 display: 'flex',
                 flexDirection: 'column',
@@ -101,14 +103,19 @@ export function HomePage() {
               <div>
                 <span
                   className="seal-badge"
-                  style={{ borderColor: '#D9B36C', color: '#D9B36C', marginBottom: 12 }}
+                  style={{
+                    borderColor: '#E8C476',
+                    color: '#E8C476',
+                    backgroundColor: 'rgba(139, 35, 26, 0.55)',
+                    marginBottom: 12,
+                  }}
                 >
                   一樓正殿主祀
                 </span>
-                <h3 style={{ color: '#F6F3EC', fontSize: '1.5rem', marginBottom: 10 }}>
+                <h3 style={{ color: '#FFF9EE', fontSize: '1.5rem', marginBottom: 10 }}>
                   北極玄天上帝
                 </h3>
-                <p style={{ color: 'rgba(246, 243, 236, 0.82)', margin: 0 }}>
+                <p style={{ color: 'rgba(255, 249, 238, 0.88)', margin: 0 }}>
                   本宮開基首要主神，又稱上帝爺公。承襲明安堂扶鸞濟世精神，主司鎮宅護民、消災解厄，每年農曆三月初三舉行萬壽祝壽大典。
                 </p>
               </div>
